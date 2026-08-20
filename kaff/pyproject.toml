@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kaff"
+version = "1.0.0"
+description = "Kaff - hand-gesture virtual mouse. Your hand is the mouse."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Kaff" }]
+dependencies = [
+    "mediapipe>=1.0.0",
+    "opencv-python>=4.10",
+    "pynput>=1.7.6",
+    "PyQt6>=6.6",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pyinstaller>=6.6", "pillow>=10.0"]
+
+[project.gui-scripts]
+kaff = "kaff.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kaff = ["../../assets/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

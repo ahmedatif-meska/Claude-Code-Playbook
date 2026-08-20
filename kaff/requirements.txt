@@ -1,0 +1,5 @@
+mediapipe>=1.0.0
+opencv-python>=4.10
+pynput>=1.7.6
+PyQt6>=6.6
+numpy>=1.26
